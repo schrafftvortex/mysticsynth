@@ -69,6 +69,12 @@ const createBlogFeedEntry = function (page, page_num, construct_element) {
     let entry_div = document.createElement("div");
     entry_div.classList.add("blog_feed_entry");
 
+    // Number block on the left (e.g. #006), links to the post too
+    let num_div = document.createElement("a");
+    num_div.classList.add("blog_feed_entry_num");
+    num_div.href = page.link;
+    num_div.textContent = "#" + (page.displaynum || page_num);
+
     // Create the clickable entry link
     let link_div = document.createElement("a");
     link_div.classList.add("blog_feed_entry_link");
@@ -77,6 +83,7 @@ const createBlogFeedEntry = function (page, page_num, construct_element) {
 
     let content_div = document.createElement("div");
     content_div.classList.add("blog_feed_entry_content");
+    content_div.append(link_div);
 
     // Create the excerpt
     if (page.excerpt) {
@@ -92,7 +99,7 @@ const createBlogFeedEntry = function (page, page_num, construct_element) {
     date_div.textContent = formatDate(page.date);
 
     content_div.append(date_div);
-    entry_div.append(link_div);
+    entry_div.append(num_div);
     entry_div.append(content_div);
     construct_element.append(entry_div);
 };

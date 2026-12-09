@@ -115,7 +115,7 @@ def build_html(num_str, title, blurb, description, date_str, prev_str, width, he
             <li><a href="../mymusic.html">My Music</a></li>
             <li><a href="../links.html">Links</a></li>
             <li><a href="../gallery.html">Gallery</a></li>
-            <li><a href="../charts.html">Charts</a></li>
+            <li><a href="../charts.html" class="active">Charts</a></li>
             <li><a href="../blog.html">Blog</a></li>
         </ul>
     </nav>

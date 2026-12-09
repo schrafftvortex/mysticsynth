@@ -866,3 +866,283 @@ figure {
     gap: 8px; /* space between radio button and text */
     margin-bottom: 5px;
 }
+
+/* ==========================================================
+   Layout refresh (Dec 2026)
+   Centered fixed-width frame, solid nav bar with the current
+   page filled in, blog feed + sidebar, numbered blog rows.
+   Everything below overrides earlier rules; delete this block
+   to go back to the old layout.
+   ========================================================== */
+
+:root {
+    --frame-width: 960px;
+    --frame-border: #333;
+    --frame-bg: #181818;
+}
+
+/* Faint brand-colored glow on the sides, behind the frame */
+html {
+    background-color: #121212;
+    background-image:
+        radial-gradient(ellipse at 0% 30%, rgba(255, 127, 0, 0.10), transparent 45%),
+        radial-gradient(ellipse at 100% 70%, rgba(137, 207, 240, 0.10), transparent 45%);
+    background-attachment: fixed;
+}
+
+body {
+    background: transparent;
+}
+
+/* The frame: header, nav buttons, main and footer share one width */
+body > header,
+body > .navigation-buttons,
+body > main,
+body > footer {
+    width: 100%;
+    max-width: var(--frame-width);
+    margin-left: auto;
+    margin-right: auto;
+    border-left: 1px solid var(--frame-border);
+    border-right: 1px solid var(--frame-border);
+}
+
+body > header {
+    margin-top: 20px;
+    padding: 0;
+    background-color: #1c1c1c;
+    border-top: 1px solid var(--frame-border);
+}
+
+.hero {
+    padding: 40px 20px;
+}
+
+body > main {
+    flex: 1 0 auto; /* fill the window so the footer sits at the bottom */
+    background-color: var(--frame-bg);
+    padding: 20px;
+    align-content: start; /* keep grid boxes their natural height */
+}
+
+body > footer {
+    margin-top: 0;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--frame-border);
+}
+
+body > .navigation-buttons {
+    margin-bottom: 0;
+    background-color: var(--frame-bg);
+    border-bottom: 1px solid #2a2a2a;
+}
+
+/* Nav: one solid bar, current page filled in */
+nav ul {
+    display: flex;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--frame-border);
+}
+
+nav ul li {
+    flex: 1 1 0;
+    display: block;
+    margin: 0;
+}
+
+nav ul li + li {
+    border-left: 1px solid #2a2a2a;
+}
+
+nav ul li a {
+    display: block;
+    padding: 10px 6px;
+    text-align: center;
+    background-color: #1e1e1e;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+nav ul li a:hover {
+    background-color: #2a2a2a;
+}
+
+nav ul li a.active {
+    border-bottom: none;
+    color: #fff;
+    background: linear-gradient(to bottom, #800080, #5a005a);
+}
+
+/* Blog post pages: fill the frame instead of a narrower box */
+.blog-post,
+.blog-post:only-child {
+    width: 100%;
+    max-width: none;
+}
+
+@media (min-width: 1024px) {
+    .blog-post {
+        width: 100%;
+    }
+}
+
+/* Blog index: feed on the left, filters in a slim sidebar */
+main.blog-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 210px;
+    gap: 20px;
+    align-items: start;
+}
+
+.blog-feed h2 {
+    margin-bottom: 12px;
+}
+
+.blog-controls {
+    margin: 0;
+    position: sticky;
+    top: 20px;
+    background-color: #1e1e1e;
+    border: 1px solid #444;
+    border-radius: 5px;
+    padding: 15px;
+}
+
+.blog-controls form {
+    gap: 4px;
+}
+
+.blog-controls form + form {
+    margin-top: 16px;
+}
+
+.sidebar-heading {
+    color: #FF7F00;
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+}
+
+.blog-controls label.radio-option {
+    font-size: 0.95rem;
+    margin-bottom: 0;
+    cursor: pointer;
+}
+
+.blog-controls label.radio-option:hover {
+    color: #89CFF0;
+}
+
+/* Numbered blog rows */
+#blog_construct_div {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 0;
+}
+
+.blog_feed_entry {
+    flex-direction: row;
+    align-items: stretch;
+    justify-content: flex-start;
+    padding: 0;
+    margin: 0;
+    border: 1px solid #4a3a52;
+    overflow: hidden;
+}
+
+.blog_feed_entry_num {
+    flex: 0 0 84px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: #89CFF0;
+    text-decoration: none;
+    background-color: #241829;
+    border-right: 2px dashed #5a3d66;
+    transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.blog_feed_entry:hover .blog_feed_entry_num {
+    color: #FF7F00;
+    background-color: #2b1c31;
+}
+
+.blog_feed_entry_content {
+    flex: 1 1 auto;
+    align-items: flex-start;
+    padding: 10px 14px;
+    gap: 4px;
+    min-width: 0;
+}
+
+.blog_feed_entry_link {
+    margin-bottom: 0;
+    font-size: 1.15rem;
+}
+
+.blog_feed_entry .post-excerpt {
+    margin: 0;
+}
+
+.blog_feed_entry_end_cont {
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.8rem;
+    color: #888;
+}
+
+/* Small screens: frame goes edge to edge, sidebar moves above the feed */
+@media (max-width: 768px) {
+    body > header {
+        margin-top: 0;
+    }
+
+    body > footer {
+        margin-bottom: 0;
+    }
+
+    nav ul {
+        flex-wrap: wrap;
+    }
+
+    nav ul li {
+        flex: 1 1 33%;
+        margin-bottom: 0;
+    }
+
+    nav ul li + li {
+        border-left: none;
+    }
+
+    main.blog-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .blog-controls {
+        order: -1;
+        position: static;
+    }
+
+    .blog-controls form {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 4px 14px;
+    }
+
+    .sidebar-heading {
+        flex-basis: 100%;
+    }
+
+    .blog_feed_entry {
+        flex-direction: row;
+    }
+
+    .blog_feed_entry_num {
+        flex-basis: 64px;
+        font-size: 1.05rem;
+    }
+}

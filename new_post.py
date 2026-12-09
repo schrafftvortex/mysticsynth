@@ -72,7 +72,7 @@ def build_html(num, num_str, title, excerpt, date_str, prev_str, next_str):
                 <li><a href="../links.html">Links</a></li>
                 <li><a href="../gallery.html">Gallery</a></li>
                 <li><a href="../charts.html">Charts</a></li>
-                <li><a href="../blog.html">Blog</a></li>
+                <li><a href="../blog.html" class="active">Blog</a></li>
             </ul>
         </nav>
     </header>

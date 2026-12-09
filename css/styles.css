@@ -881,13 +881,25 @@ figure {
     --frame-bg: #181818;
 }
 
-/* Faint brand-colored glow on the sides, behind the frame */
+/* Aurora photo behind the frame. It stays put while the page scrolls,
+   with a light dark tint so it doesn't fight the content. */
 html {
-    background-color: #121212;
+    background-color: #0d0816; /* shows while the photo loads */
     background-image:
-        radial-gradient(ellipse at 0% 30%, rgba(255, 127, 0, 0.10), transparent 45%),
-        radial-gradient(ellipse at 100% 70%, rgba(137, 207, 240, 0.10), transparent 45%);
+        linear-gradient(rgba(10, 6, 18, 0.25), rgba(10, 6, 18, 0.25)),
+        url("../assets/backgrounds/aurora.jpg");
+    background-size: cover;
+    background-position: center bottom;
     background-attachment: fixed;
+}
+
+/* Smaller screens get a lighter copy of the photo */
+@media (max-width: 1200px) {
+    html {
+        background-image:
+            linear-gradient(rgba(10, 6, 18, 0.25), rgba(10, 6, 18, 0.25)),
+            url("../assets/backgrounds/aurora-small.jpg");
+    }
 }
 
 body {

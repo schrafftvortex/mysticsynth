@@ -1158,3 +1158,113 @@ main.blog-layout {
         font-size: 1.05rem;
     }
 }
+
+/* ==========================================================
+   Album pages (gallery/*.html): big centered photo on its own
+   row, caption under it, thumbnail strip below.
+   ========================================================== */
+
+main.album-page {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+}
+
+.album-page .album-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.album-page .album-title {
+    margin: 0;
+    color: #FF7F00;
+}
+
+.album-page .back-button {
+    margin: 0;
+}
+
+.album-page .photo-viewer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0;
+    padding: 16px;
+}
+
+.album-page .current-photo {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.album-page #current-photo {
+    display: block;
+    max-width: 100%;
+    max-height: 72vh; /* tall photos still fit on screen */
+    width: auto;
+    height: auto;
+    border-radius: 6px;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.6);
+}
+
+.album-page #photo-caption {
+    margin: 14px 0 0;
+    max-width: 700px;
+    text-align: center;
+    color: #ddd;
+    font-size: 1.05rem;
+}
+
+.album-page .thumbnails {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin: 0;
+    padding: 16px;
+}
+
+.album-page .thumbnail {
+    width: 104px;
+    height: 68px;
+    object-fit: cover;
+    border: 2px solid transparent;
+    border-radius: 5px;
+    opacity: 0.7;
+    cursor: pointer;
+    transition: opacity 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+}
+
+.album-page .thumbnail:hover {
+    opacity: 1;
+    transform: translateY(-2px);
+    border-color: #89CFF0;
+    box-shadow: none;
+}
+
+.album-page .thumbnail.active {
+    opacity: 1;
+    border-color: #FF7F00;
+}
+
+@media (max-width: 768px) {
+    .album-page .album-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+    }
+
+    .album-page .photo-viewer,
+    .album-page .thumbnails {
+        padding: 10px;
+    }
+
+    .album-page .thumbnail {
+        width: 76px;
+        height: 50px;
+    }
+}

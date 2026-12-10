@@ -31,7 +31,7 @@
     </header>
 
     <!-- Main Content Section -->
-    <main>
+    <main class="album-page">
         <!-- Back Button and Album Title -->
         <div class="album-header">
             <a href="../gallery.html" class="back-button">&larr; Back to Gallery</a>
@@ -219,7 +219,18 @@
             currentPhoto.alt = captionText;
             currentPhoto.title = captionText;
             caption.textContent = captionText;
+            markActiveThumbnail(imagePath);
         }
+
+        // Outline the thumbnail of the photo being shown
+        function markActiveThumbnail(imagePath) {
+            document.querySelectorAll('.thumbnails .thumbnail').forEach(function (thumb) {
+                const target = thumb.getAttribute('onclick') || '';
+                thumb.classList.toggle('active', target.indexOf("'" + imagePath + "'") !== -1);
+            });
+        }
+
+        markActiveThumbnail(document.getElementById('current-photo').getAttribute('src'));
     </script>
 </body>
 </html>

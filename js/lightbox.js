@@ -3,9 +3,111 @@
   overlay, scaled to fit the window (never past its real size).
   Close with a click anywhere, the Close button, or Escape.
   Optional: data-caption="..." sets the caption; otherwise the alt text is used.
+  Its styles live in this file (STYLES below), not in styles.css.
 */
 (function () {
     var overlay, img, caption, lastFocus;
+
+    // The viewer carries its own styles, so it works even when a browser
+    // still has an older cached copy of styles.css.
+    var STYLES = `
+        img[data-lightbox] {
+            cursor: zoom-in;
+        }
+
+        img[data-lightbox]:focus-visible {
+            outline: 2px solid #89CFF0;
+            outline-offset: 4px;
+        }
+
+        html.lightbox-open {
+            overflow: hidden; /* no page scrolling behind the overlay */
+        }
+
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 3vh 3vw;
+            background-color: rgba(8, 5, 14, 0.92);
+            cursor: zoom-out;
+            animation: lightbox-fade 0.15s ease-out;
+        }
+
+        .lightbox[hidden] {
+            display: none;
+        }
+
+        .lightbox-figure {
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            max-width: 100%;
+            max-height: 100%;
+        }
+
+        .lightbox-image {
+            display: block;
+            max-width: 94vw;
+            max-height: 86vh; /* leaves room for the caption */
+            width: auto;
+            height: auto;
+            border-radius: 4px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.7);
+        }
+
+        .lightbox-caption {
+            margin-top: 12px;
+            max-width: 80ch;
+            text-align: center;
+            color: #ddd;
+            font-size: 0.95rem;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 14px;
+            right: 18px;
+            padding: 6px 12px;
+            font: inherit;
+            font-size: 0.9rem;
+            color: #ddd;
+            background-color: rgba(30, 30, 30, 0.8);
+            border: 1px solid #555;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .lightbox-close:hover,
+        .lightbox-close:focus-visible {
+            color: #FF7F00;
+            border-color: #FF7F00;
+        }
+
+        @keyframes lightbox-fade {
+            from { opacity: 0; }
+            to   { opacity: 1; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .lightbox {
+                animation: none;
+            }
+        }
+    `;
+
+    function addStyles() {
+        if (document.getElementById('lightbox-styles')) return;
+        var style = document.createElement('style');
+        style.id = 'lightbox-styles';
+        style.textContent = STYLES;
+        document.head.append(style);
+    }
+    addStyles();
 
     function build() {
         overlay = document.createElement('div');

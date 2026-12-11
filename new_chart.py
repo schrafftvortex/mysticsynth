@@ -134,9 +134,7 @@ def build_html(num_str, title, blurb, description, date_str, prev_str, width, he
         <article class="post">
             <div class="post-date">{date_str}</div>
             <h2 class="post-title">{t}</h2>{blurb_html}
-            <a href="../charts/post{num_str}.html">
-                <img src="../charts/photo{num_str}.jpg" alt="{alt}" class="post-image">
-            </a>
+            <img src="../charts/photo{num_str}.jpg" alt="{alt}" class="post-image" data-lightbox title="Click to enlarge">
         </article>
     </section>
 </main>
@@ -144,6 +142,7 @@ def build_html(num_str, title, blurb, description, date_str, prev_str, width, he
     <footer>
         <p>&copy; {datetime.now().year} Mystic Synth</p>
     </footer>
+    <script src="../js/lightbox.js" defer></script>
 </body>
 
 </html>

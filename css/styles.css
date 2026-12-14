@@ -216,23 +216,28 @@ main > .now-listening {
     margin: 0 auto;
 }
 
-.now-listening-meta {
+/* Small Courier link row at the bottom of a homepage box (Latest Blog
+   Posts, Now Listening); the last link, the archive, sits at the right */
+.panel-meta {
     display: flex;
     flex-wrap: wrap;
-    justify-content: space-between;
     gap: 4px 16px;
     margin: 12px 0 0;
     font-family: 'Courier New', Courier, monospace;
     font-size: 0.875rem;
 }
 
-.now-listening-meta a {
+.panel-meta a {
     color: #89CFF0;
     text-decoration: underline;
     text-underline-offset: 2px;
 }
 
-.now-listening-meta a:hover {
+.panel-meta a:last-child {
+    margin-left: auto;
+}
+
+.panel-meta a:hover {
     color: #FF7F00;
 }
 

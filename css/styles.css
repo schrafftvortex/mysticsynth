@@ -74,10 +74,12 @@ footer {
 /* Masthead: dark plum band with a thin orange rule, monospaced tagline */
 .hero {
     text-align: center;
-    background: #241829;
+    /* 3px orange-purple-blue line along the top, then plum */
+    background:
+        linear-gradient(to right, #FF7F00, #800080, #89CFF0) top / 100% 3px no-repeat,
+        #241829;
     color: #fff;
-    padding: 22px 16px;
-    border-top: 2px solid #FF7F00;
+    padding: 25px 16px 22px; /* 3px extra on top for the line */
     border-bottom: 1px solid #5a3d66;
 }
 

@@ -279,13 +279,16 @@ p {
     border-color: #89CFF0;
 }
 
-/* Album cards grow 5% on hover, unless the visitor has asked for less motion */
+/* Album cards and album-page thumbnails grow 5% on hover,
+   unless the visitor has asked for less motion */
 @media (prefers-reduced-motion: no-preference) {
-    .album {
+    .album,
+    .album-page .thumbnail {
         transition: transform 0.2s ease;
     }
 
-    .album:hover {
+    .album:hover,
+    .album-page .thumbnail:hover {
         transform: scale(1.05);
     }
 }

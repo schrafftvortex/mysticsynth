@@ -818,6 +818,17 @@ figure {
     text-align: center;
     margin: 20px 0;
   }
+
+/* Blog post photos: a fixed size cap (400px wide, 560px tall for portrait
+   shots) that doesn't depend on the text column; never wider than it */
+figure img {
+    display: block;
+    margin: 0 auto;
+    width: auto;
+    height: auto;
+    max-width: min(100%, 400px);
+    max-height: 560px;
+}
   
   figcaption {
     font-style: italic;

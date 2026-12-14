@@ -180,6 +180,63 @@ p {
     text-underline-offset: 2px;
 }
 
+/* Homepage Now Listening strip: the newest chart's top five covers in one
+   row, under the two boxes and as wide as both (js/nowlistening.js) */
+main > .now-listening {
+    grid-column: 1 / -1;
+}
+
+.now-listening-covers {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.now-listening-covers a {
+    display: block;
+}
+
+.now-listening-covers img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+/* No covers sliced for this chart: the whole chart image instead */
+.now-listening-covers.whole-chart {
+    display: block;
+}
+
+.now-listening-covers.whole-chart img {
+    width: auto;
+    max-width: 100%;
+    max-height: 320px;
+    aspect-ratio: auto;
+    margin: 0 auto;
+}
+
+.now-listening-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 16px;
+    margin: 12px 0 0;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.875rem;
+}
+
+.now-listening-meta a {
+    color: #89CFF0;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.now-listening-meta a:hover {
+    color: #FF7F00;
+}
+
 .latest-posts a:hover {
     color: #FF7F00; /* Orange on hover */
 }
@@ -307,13 +364,15 @@ p {
     border-color: #89CFF0;
 }
 
-/* Album cards, album-page thumbnails, link boxes and Charts-page chart
-   cards grow 5% on hover, unless the visitor has asked for less motion */
+/* Album cards, album-page thumbnails, link boxes, Charts-page chart cards
+   and homepage Now Listening covers grow 5% on hover, unless the visitor
+   has asked for less motion */
 @media (prefers-reduced-motion: no-preference) {
     .album,
     .album-page .thumbnail,
     .link-item:has(a),
-    .posts:has(a) {
+    .posts:has(a),
+    .now-listening-covers a {
         transition: transform 0.2s ease;
     }
 
@@ -323,7 +382,8 @@ p {
     .album:hover,
     .album-page .thumbnail:hover,
     .link-item:has(a):hover,
-    .posts:has(a):hover {
+    .posts:has(a):hover,
+    .now-listening-covers a:hover {
         transform: scale(1.05);
     }
 }

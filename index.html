@@ -7,7 +7,7 @@
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32.png">
   <link rel="apple-touch-icon" href="/assets/favicon/apple-touch-icon.png">
-  <link rel="stylesheet" href="css/styles.css?v=9">
+  <link rel="stylesheet" href="css/styles.css?v=10">
   <link href="https://fonts.googleapis.com/css2?family=Funnel+Display&display=swap" rel="stylesheet">
   <title>Mystic Synth</title>
 </head>
@@ -46,6 +46,15 @@
                 </ul>
             </noscript>
         </section>
+        <section class="now-listening">
+            <h2>Now Listening</h2>
+            <!-- js/nowlistening.js fills this with the newest chart's top five covers (from js/charts.js) -->
+            <div id="now_listening_covers" class="now-listening-covers"></div>
+            <p class="now-listening-meta">
+                <a id="now_listening_chart" href="charts.html">Latest chart</a>
+                <a href="charts.html">Chart archive</a>
+            </p>
+        </section>
     </main>
     <footer>
         <p>&copy; 2026 Mystic Synth</p>
@@ -54,6 +63,8 @@
     <!-- Scripts -->
     <script src="js/posts.js?v=1"></script>
     <script src="js/latestposts.js?v=1"></script>
+    <script src="js/charts.js?v=2"></script>
+    <script src="js/nowlistening.js?v=1"></script>
 </body>
 
 </html>

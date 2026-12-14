@@ -308,21 +308,22 @@ p {
 }
 
 /* Album cards, album-page thumbnails, link boxes and Charts-page chart
-   images grow 5% on hover, unless the visitor has asked for less motion */
+   cards grow 5% on hover, unless the visitor has asked for less motion */
 @media (prefers-reduced-motion: no-preference) {
     .album,
     .album-page .thumbnail,
     .link-item:has(a),
-    a > .post-image {
+    .posts:has(a) {
         transition: transform 0.2s ease;
     }
 
     /* Link and My Music boxes grow only if they hold a link (not Discord);
-       chart images only where they link to a chart page (charts.html) */
+       chart cards only where they link to a chart page (charts.html, not
+       the chart pages themselves) */
     .album:hover,
     .album-page .thumbnail:hover,
     .link-item:has(a):hover,
-    a:hover > .post-image {
+    .posts:has(a):hover {
         transform: scale(1.05);
     }
 }
@@ -436,6 +437,18 @@ h1 {
 
 .post {
     text-align: center; /* Centers the text and image */
+}
+
+/* Charts page cards: the chart's link covers the whole card, so a click
+   anywhere on it (date, title, image) opens that chart */
+.posts:has(a) {
+    position: relative;
+}
+
+.posts a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
 }
 
 .post-image {

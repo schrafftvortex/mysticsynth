@@ -64,43 +64,37 @@ const createBlogConstruct = function (sortVar = "") {
 
 };
 
-// Create a blog feed entry
+// Create a blog feed entry: one tracklist row (number, title, date, excerpt)
 const createBlogFeedEntry = function (page, page_num, construct_element) {
     let entry_div = document.createElement("div");
     entry_div.classList.add("blog_feed_entry");
 
-    // Number block on the left (e.g. #006), links to the post too
-    let num_div = document.createElement("a");
-    num_div.classList.add("blog_feed_entry_num");
-    num_div.href = page.link;
-    num_div.textContent = "#" + (page.displaynum || page_num);
+    // Track number on the left, three digits with no # (e.g. 006)
+    let num_span = document.createElement("span");
+    num_span.classList.add("blog_feed_entry_num");
+    num_span.textContent = String(page.displaynum || page_num).padStart(3, "0");
 
-    // Create the clickable entry link
+    // Title link; CSS stretches it over the whole row
     let link_div = document.createElement("a");
     link_div.classList.add("blog_feed_entry_link");
     link_div.href = page.link;
     link_div.textContent = page.title || "Untitled Post";
 
-    let content_div = document.createElement("div");
-    content_div.classList.add("blog_feed_entry_content");
-    content_div.append(link_div);
-
-    // Create the excerpt
-    if (page.excerpt) {
-        let excerpt_div = document.createElement("p");
-        excerpt_div.classList.add("post-excerpt");
-        excerpt_div.textContent = page.excerpt;
-        content_div.append(excerpt_div);
-    }
-
-    // Create the date and time
+    // Date and time, right-aligned on the title line
     let date_div = document.createElement("div");
     date_div.classList.add("blog_feed_entry_end_cont");
     date_div.textContent = formatDate(page.date);
 
-    content_div.append(date_div);
-    entry_div.append(num_div);
-    entry_div.append(content_div);
+    entry_div.append(num_span, link_div, date_div);
+
+    // Excerpt underneath the title
+    if (page.excerpt) {
+        let excerpt_div = document.createElement("p");
+        excerpt_div.classList.add("post-excerpt");
+        excerpt_div.textContent = page.excerpt;
+        entry_div.append(excerpt_div);
+    }
+
     construct_element.append(entry_div);
 };
 

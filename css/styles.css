@@ -622,14 +622,6 @@ main {
     cursor: pointer;
 }
 
-/* Blog Post Section */
-#blog_construct_div {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 20px;
-    padding: 20px;
-}
-
 
 /* Blog post page: the article panel fills the frame, the text column
    inside it (.post-content, below) is kept to a readable width */
@@ -733,66 +725,6 @@ footer p {
 
 .blog-controls {
     margin: 20px;
-}
-
-.blog_feed_entry {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: space-between;
-    padding: 10px;
-    margin: 10px 0;
-    background-color: #2d1f33;
-}
-
-@media (max-width: 768px) {
-    .blog_feed_entry {
-        flex-direction: column;
-        align-items: stretch;
-    }
-}
-
-
-.blog_feed_entry_var1 {
-    background-color: #f9f9f9;
-}
-
-.blog_feed_entry_var2 {
-    background-color: #e9f7e9;
-}
-
-.blog_feed_entry_var3 {
-    background-color: #e9e9f7;
-}
-
-.blog_feed_entry_link {
-    font-weight: bold;
-    font-size: 1.2rem;
-    color: #89CFF0; /* Light blue for links */
-    margin-bottom: 5px;
-    text-decoration: none;
-    transition: color 0.3s ease;
-}
-
-.blog_feed_entry_link:hover {
-    color: #FF7F00; /* Orange on hover */
-}
-
-.blog_feed_entry_content {
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-    align-self: stretch; /* Full width so the date lines up on the right */
-}
-
-.blog_feed_entry_end_cont {
-    font-size: 0.9rem;
-    color: #555;
-    align-self: flex-end;
-}
-
-.blog_feed_entry_image_as_text_left_margin {
-    margin-right: 10px;
 }
 
 br {
@@ -1008,66 +940,66 @@ main.blog-layout {
     color: #89CFF0;
 }
 
-/* Numbered blog rows */
+/* Blog archive as a tracklist: number | title ... date, excerpt below,
+   rows split by hairlines. js/blogscripts.js builds each row. */
 #blog_construct_div {
     display: flex;
     flex-direction: column;
-    gap: 12px;
-    padding: 0;
 }
 
 .blog_feed_entry {
-    flex-direction: row;
-    align-items: stretch;
-    justify-content: flex-start;
-    padding: 0;
-    margin: 0;
-    border: 1px solid #4a3a52;
-    border-radius: 4px;
-    overflow: hidden;
+    position: relative; /* anchors the stretched title link */
+    display: grid;
+    grid-template-columns: 3.5ch minmax(0, 1fr) auto;
+    column-gap: 14px;
+    row-gap: 2px;
+    align-items: baseline;
+    padding: 10px 8px;
+    border-bottom: 1px solid #3a3a3a;
+}
+
+.blog_feed_entry:last-child {
+    border-bottom: none;
+}
+
+.blog_feed_entry:hover {
+    background-color: #262626;
 }
 
 .blog_feed_entry_num {
-    flex: 0 0 84px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
     font-family: 'Courier New', Courier, monospace;
-    font-size: 1.3rem;
-    font-weight: bold;
-    color: #89CFF0;
-    text-decoration: none;
-    background-color: #241829;
-    border-right: 2px dashed #5a3d66;
-    transition: color 0.2s ease, background-color 0.2s ease;
-}
-
-.blog_feed_entry:hover .blog_feed_entry_num {
+    font-size: 1rem;
     color: #FF7F00;
-    background-color: #2b1c31;
-}
-
-.blog_feed_entry_content {
-    flex: 1 1 auto;
-    align-items: flex-start;
-    padding: 10px 14px;
-    gap: 4px;
-    min-width: 0;
 }
 
 .blog_feed_entry_link {
-    margin-bottom: 0;
+    font-weight: bold;
     font-size: 1.15rem;
+    color: #89CFF0;
+    text-decoration: none;
 }
 
-.blog_feed_entry .post-excerpt {
-    margin: 0;
+/* The title link covers the whole row, so a click anywhere opens the post */
+.blog_feed_entry_link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+}
+
+.blog_feed_entry:hover .blog_feed_entry_link {
+    color: #FF7F00;
 }
 
 .blog_feed_entry_end_cont {
     font-family: 'Courier New', Courier, monospace;
     font-size: 0.8rem;
     color: #888;
+    white-space: nowrap;
+}
+
+.blog_feed_entry .post-excerpt {
+    grid-column: 2 / -1;
+    margin: 0;
 }
 
 /* Small screens: frame goes edge to edge, sidebar moves above the feed */
@@ -1113,12 +1045,12 @@ main.blog-layout {
     }
 
     .blog_feed_entry {
-        flex-direction: row;
+        grid-template-columns: 3.5ch minmax(0, 1fr);
     }
 
-    .blog_feed_entry_num {
-        flex-basis: 64px;
-        font-size: 1.05rem;
+    .blog_feed_entry_end_cont,
+    .blog_feed_entry .post-excerpt {
+        grid-column: 2;
     }
 }
 

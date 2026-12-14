@@ -545,7 +545,8 @@ h1 {
 }
 
 /* My Music page: Bandcamp embeds on the left, streaming links on the right
-   (as wide as its link boxes need). On phones they stack. */
+   (as wide as its link boxes need), each in a section-style box so their
+   headings line up. On phones they stack. */
 .content-container {
     display: flex;
     flex-direction: row;
@@ -562,6 +563,10 @@ h1 {
     display: flex;
     flex-direction: column;
     gap: 15px;
+    background-color: #1e1e1e;
+    border: 1px solid #4a3a52;
+    border-radius: 4px;
+    padding: 15px;
 }
 
 /* Small aside under a group of link boxes (e.g. the Radio note) */

@@ -1,5 +1,5 @@
 // Show the newest blog posts on the homepage (page_listing comes from js/posts.js)
-const latest_count = 2;
+const latest_count = 5;
 const latest_list = document.getElementById("latest_posts_list");
 
 const latest_pages = Object.values(page_listing)

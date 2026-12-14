@@ -36,7 +36,7 @@ To preview locally, run `python3 -m http.server` from the repo root and open `ht
 `js/posts.js` is the list of blog posts: its `page_listing` object is the single source for every post's title, link, date (`YYYY-MM-DD hh:mm AM/PM`), excerpt, and category. Two pages read it, and each loads `js/posts.js` before its own script:
 
 - `blog.html` → `js/blogscripts.js` renders the feed into `#blog_construct_div`, with category filtering and date sorting.
-- `index.html` → `js/latestposts.js` fills the "Latest Blog Posts" list with the 2 newest posts by date. The `<noscript>` list under it is a hand-maintained fallback that isn't updated automatically.
+- `index.html` → `js/latestposts.js` fills the "Latest Blog Posts" list with the 5 newest posts by date (`latest_count` in that file). The `<noscript>` list under it is a hand-maintained fallback that isn't updated automatically.
 
 Each post is a hand-written `blog/blogNNN.html` (3-digit zero-padded number) with Previous / All Posts / Next buttons in `.navigation-buttons`.
 

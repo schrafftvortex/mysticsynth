@@ -875,13 +875,17 @@ nav ul li a {
     transition: background-color 0.2s ease, color 0.2s ease;
 }
 
+/* Hover: slightly lighter tab; the text turns orange via the nav rule up top */
 nav ul li a:hover {
     background-color: #2a2a2a;
 }
 
+/* Current page: plum tab, orange text, 2px orange line along the bottom
+   (an inset line, so the tab keeps the same height as the others) */
 nav ul li a.active {
-    color: #fff;
-    background: #800080;
+    color: #FF7F00;
+    background: #241829;
+    box-shadow: inset 0 -2px 0 #FF7F00;
 }
 
 /* Blog index: filter bar on top, archive below at the full frame width */

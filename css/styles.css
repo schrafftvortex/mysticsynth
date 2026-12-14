@@ -307,19 +307,22 @@ p {
     border-color: #89CFF0;
 }
 
-/* Album cards, album-page thumbnails and link boxes grow 5% on hover,
-   unless the visitor has asked for less motion */
+/* Album cards, album-page thumbnails, link boxes and Charts-page chart
+   images grow 5% on hover, unless the visitor has asked for less motion */
 @media (prefers-reduced-motion: no-preference) {
     .album,
     .album-page .thumbnail,
-    .link-item:has(a) {
+    .link-item:has(a),
+    a > .post-image {
         transition: transform 0.2s ease;
     }
 
-    /* Link and My Music boxes grow only if they hold a link (not Discord) */
+    /* Link and My Music boxes grow only if they hold a link (not Discord);
+       chart images only where they link to a chart page (charts.html) */
     .album:hover,
     .album-page .thumbnail:hover,
-    .link-item:has(a):hover {
+    .link-item:has(a):hover,
+    a:hover > .post-image {
         transform: scale(1.05);
     }
 }

@@ -60,8 +60,12 @@ section h2 {
     color: #FF7F00; /* Orange for section headings */
 }
 
-/* A section's own heading becomes a compact header strip */
-section > h2 {
+/* A section's own heading becomes a compact header strip
+   (the My Music sidebar's headings too) */
+section > h2,
+.music-links-container > h2,
+.music-links-container > h3 {
+    color: #FF7F00;
     background: #241829;
     border-bottom: 1px dashed #5a3d66;
     padding: 5px 8px;

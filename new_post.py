@@ -67,6 +67,7 @@ def build_html(num, num_str, title, excerpt, date_str, prev_str, next_str):
             <h1>Welcome to Mystic Synth</h1>
             <p>Endless searching.</p>
         </div>
+        <script src="../js/taglines.js"></script>
         <nav>
             <ul>
                 <li><a href="../index.html">Home</a></li>

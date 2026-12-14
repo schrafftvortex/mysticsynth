@@ -111,6 +111,7 @@ def build_html(num_str, title, blurb, description, date_str, prev_str, width, he
         <h1>Mystic Synth</h1>
         <p>Digging in deep now.</p>
     </div>
+    <script src="../js/taglines.js"></script>
     <nav>
         <ul>
             <li><a href="../index.html">Home</a></li>

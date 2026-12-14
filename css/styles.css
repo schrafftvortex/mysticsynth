@@ -540,7 +540,8 @@ h1 {
     color: #FF7F00; /* Orange on hover */
 }
 
-/* Content Layout */
+/* My Music page: Bandcamp embeds on the left, streaming links on the right
+   (as wide as its link boxes need). On phones they stack. */
 .content-container {
     display: flex;
     flex-direction: row;
@@ -548,55 +549,10 @@ h1 {
     margin: 20px;
 }
 
-/* Container for Left and Right Sections */
-.content-container {
-    display: flex;
-    flex-direction: row;
-    gap: 20px;
-    margin: 20px;
-}
-
-/* Left Section: Bandcamp Embeds */
-.album-embed {
-    flex: 2; /* Takes up 2/3 of the space */
-}
-
-/* Right Section: Streaming Links */
-.music-links-container {
-    flex: 1; /* Takes up 1/3 of the space */
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-}
-
-/* Grid Layout for Music Links */
-.music-links-grid {
-    display: grid;
-    grid-template-columns: 1fr; /* Single column for smaller screens */
-    gap: 15px;
-}
-
-@media (min-width: 768px) {
-    .music-links-grid {
-        grid-template-columns: 1fr 1fr; /* Two columns for larger screens */
-    }
-}
-
-
-/* Container for Left and Right Sections */
-.content-container {
-    display: flex;
-    flex-direction: row;
-    gap: 20px;
-    margin: 20px;
-}
-
-/* Bandcamp Embeds */
 .album-embed {
     flex: 2;
 }
 
-/* Streaming Links Container */
 .music-links-container {
     flex: 1;
     display: flex;
@@ -612,16 +568,28 @@ h1 {
     margin: 0;
 }
 
-/* Grid Layout */
+/* Link boxes: one column on phones, two on wider screens */
 .music-links-grid {
     display: grid;
-    grid-template-columns: 1fr; /* Single column for smaller screens */
+    grid-template-columns: 1fr;
     gap: 15px;
 }
 
 @media (min-width: 768px) {
     .music-links-grid {
-        grid-template-columns: 1fr 1fr; /* Two columns for larger screens */
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+/* Phones: albums on top, links below, using the full width of the frame */
+@media (max-width: 767px) {
+    .content-container {
+        flex-direction: column;
+        margin: 0;
+    }
+
+    .album-embed {
+        margin-top: 0;
     }
 }
 

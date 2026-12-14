@@ -7,7 +7,7 @@
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32.png">
   <link rel="apple-touch-icon" href="/assets/favicon/apple-touch-icon.png">
-  <link rel="stylesheet" href="css/styles.css?v=3">
+  <link rel="stylesheet" href="css/styles.css?v=4">
   <link href="https://fonts.googleapis.com/css2?family=Funnel+Display&display=swap" rel="stylesheet">
   <title>Blog | Mystic Synth</title>
 </head>
@@ -35,15 +35,11 @@
 
     <!-- Main Content -->
     <main class="blog-layout">
-        <section class="blog-feed">
-            <h2>Entries</h2>
-            <div id="blog_construct_div"></div>
-        </section>
-
-        <aside class="blog-controls">
+        <!-- Filter bar: same forms, names and radios as before (js/blogscripts.js finds them by name) -->
+        <div class="blog-controls">
             <!-- Category Filtering -->
             <form name="radio_group_type">
-                <h3 class="sidebar-heading">Category</h3>
+                <h3 class="filter-heading">Category</h3>
                 <label class="radio-option"><input type="radio" name="construct_group" value="all" checked> All Posts</label>
                 <label class="radio-option"><input type="radio" name="construct_group" value="best"> Best</label>
                 <label class="radio-option"><input type="radio" name="construct_group" value="album_recs"> Album Recommendations</label>
@@ -54,11 +50,16 @@
             </form>
             
             <form name="radio_group_sort">
-                <h3 class="sidebar-heading">Sort</h3>
+                <h3 class="filter-heading">Sort</h3>
                 <label class="radio-option"><input type="radio" name="construct_group" value="newtoold" checked> New to Old</label>
                 <label class="radio-option"><input type="radio" name="construct_group" value="oldtonew"> Old to New</label>
-            </form>            
-        </aside>
+            </form>
+        </div>
+
+        <section class="blog-feed">
+            <h2>Entries</h2>
+            <div id="blog_construct_div"></div>
+        </section>
     </main>
 
 

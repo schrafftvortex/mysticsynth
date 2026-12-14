@@ -822,7 +822,7 @@ figure {
 /* For subtitles in blog posts */  
 
   .subtitle {
-    color: rgb(161, 85, 216);
+    color: #89CFF0;
     font-weight: bold;
     font-size: 1.25em; /* Adjust size as needed */
 }

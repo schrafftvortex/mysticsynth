@@ -701,7 +701,8 @@ main {
     margin-bottom: 16px;
 }
 
-.blog-post .post-date {
+/* Dates on blog posts, the Charts page cards and chart pages */
+.post-date {
     font-family: 'Courier New', Courier, monospace;
     font-size: 0.875rem;
     color: #bbb;

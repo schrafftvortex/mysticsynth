@@ -175,6 +175,7 @@ p {
 }
 
 .link-item {
+    position: relative; /* anchors the stretched link below */
     display: flex;
     align-items: center;
     background-color: #1e1e1e;
@@ -185,6 +186,14 @@ p {
 
 .link-item:hover {
     border-color: #89CFF0;
+}
+
+/* The box's link covers the whole box, so a click anywhere on it
+   (icon, description, padding) follows the link */
+.link-item a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
 }
 
 .link-icon {
@@ -279,16 +288,19 @@ p {
     border-color: #89CFF0;
 }
 
-/* Album cards and album-page thumbnails grow 5% on hover,
+/* Album cards, album-page thumbnails and link boxes grow 5% on hover,
    unless the visitor has asked for less motion */
 @media (prefers-reduced-motion: no-preference) {
     .album,
-    .album-page .thumbnail {
+    .album-page .thumbnail,
+    .link-item:has(a) {
         transition: transform 0.2s ease;
     }
 
+    /* Link and My Music boxes grow only if they hold a link (not Discord) */
     .album:hover,
-    .album-page .thumbnail:hover {
+    .album-page .thumbnail:hover,
+    .link-item:has(a):hover {
         transform: scale(1.05);
     }
 }

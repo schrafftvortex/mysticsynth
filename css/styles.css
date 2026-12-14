@@ -319,7 +319,6 @@ main > .now-listening {
 }
 
 .gallery {
-    text-align: center;
     padding: 20px;
     color: #ddd;
 }
@@ -332,6 +331,7 @@ main > .now-listening {
 }
 
 .album {
+    text-align: center;
     background-color: #1e1e1e; /* Dark background for albums */
     border: 1px solid #4a3a52;
     border-radius: 4px;

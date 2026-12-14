@@ -143,7 +143,7 @@ def build_html(num_str, title, blurb, description, date_str, prev_str, width, he
     <footer>
         <p>&copy; {datetime.now().year} Mystic Synth</p>
     </footer>
-    <script src="../js/lightbox.js" defer></script>
+    <script src="../js/lightbox.js?v=1" defer></script>
 </body>
 
 </html>

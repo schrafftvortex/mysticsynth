@@ -143,6 +143,24 @@ def inject_into_posts(js_path, num_str, title, excerpt, category, dt):
     return True
 
 
+def bump_posts_js_version(pages=("index.html", "blog.html")):
+    """posts.js just changed, so bump its ?v=N cache-busting number on the pages that load it."""
+    for page in pages:
+        with open(page, "r", encoding="utf-8") as f:
+            content = f.read()
+        updated, count = re.subn(
+            r"js/posts\.js\?v=(\d+)",
+            lambda m: f"js/posts.js?v={int(m.group(1)) + 1}",
+            content,
+        )
+        if count:
+            with open(page, "w", encoding="utf-8") as f:
+                f.write(updated)
+            print(f"✅  Updated:  {page}  (bumped posts.js ?v= to refresh caches)")
+        else:
+            print(f"⚠️   No posts.js?v= link found in {page}; bump it by hand.")
+
+
 def main():
     print("=" * 50)
     print("  🎛️  Mystic Synth — New Post Generator")
@@ -216,6 +234,7 @@ def main():
     success = inject_into_posts(POSTS_JS, num_str, title, excerpt, category, dt)
     if success:
         print(f"✅  Updated:  {POSTS_JS}  (added post to index)")
+        bump_posts_js_version()
 
     print(f"\n🎉  Done! Open {html_path} and write your post.")
     print("    When you're ready, push to GitHub as usual.\n")

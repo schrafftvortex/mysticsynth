@@ -279,6 +279,17 @@ p {
     border-color: #89CFF0;
 }
 
+/* Album cards grow 5% on hover, unless the visitor has asked for less motion */
+@media (prefers-reduced-motion: no-preference) {
+    .album {
+        transition: transform 0.2s ease;
+    }
+
+    .album:hover {
+        transform: scale(1.05);
+    }
+}
+
 header {
     padding: 20px;
     background-color: #333;

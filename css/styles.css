@@ -631,22 +631,33 @@ main {
 }
 
 
+/* Blog post page: the article panel fills the frame, the text column
+   inside it (.post-content, below) is kept to a readable width */
 .blog-post {
-    background-color: #2c2c2c; /* Slightly lighter dark background */
+    background-color: #1e1e1e;
+    border: 1px solid #4a3a52;
     border-radius: 4px;
-    margin-bottom: 20px;
-    padding: 10px;
-    width: 45%;
+    padding: 24px;
+    width: 100%;
 }
 
 .blog-post h2 {
     font-size: 1.8rem;
-    margin-top: 0;
+    color: #FF7F00;
+    border-bottom: 1px dashed #5a3d66;
+    padding-bottom: 8px;
+    margin-bottom: 16px;
 }
 
-.blog-post p {
-    font-size: 1rem;
+.blog-post .post-date {
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.875rem;
     color: #bbb;
+}
+
+.blog-post .post-content p {
+    color: #ddd;
+    margin-bottom: 1em;
 }
 
 /* Style links only within blog posts */
@@ -710,10 +721,6 @@ footer p {
 
 /* Responsive Design */
 @media (max-width: 768px) {
-    .blog-post {
-        width: 100%;
-    }
-
     .hero h1 {
         font-size: 1.8rem;
     }
@@ -809,26 +816,11 @@ main {
     box-sizing: border-box;
 }
 
-/* Blog post container */
-.blog-post {
-    max-width: 1200px; /* Sets a maximum width for large screens */
-    width: 90%; /* Adjusts the width to be 80% of the viewport, or change as needed */
-    margin: 0 auto; /* Centers the container horizontally */
-    padding: 20px; /* Adds padding inside the blog post container */
-    box-sizing: border-box; /* Ensures padding does not affect the width */
-}
-
-/* Optional: Adjust text width and line length */
+/* Blog post text column: about 72 characters per line, centered */
 .post-content {
-    width: 100%; /* Ensures content takes full width of the container */
-    line-height: 1.6; /* Increases line height for readability */
-}
-
-/* Optional: Adjust the layout for large screens */
-@media (min-width: 1024px) {
-    .blog-post {
-        width: 80%; /* Makes the blog post container narrower on larger screens */
-    }
+    max-width: 72ch;
+    margin-inline: auto;
+    line-height: 1.7;
 }
 
 /* Photo embeds for blog post stylization */
@@ -970,19 +962,6 @@ nav ul li a:hover {
 nav ul li a.active {
     color: #fff;
     background: #800080;
-}
-
-/* Blog post pages: fill the frame instead of a narrower box */
-.blog-post,
-.blog-post:only-child {
-    width: 100%;
-    max-width: none;
-}
-
-@media (min-width: 1024px) {
-    .blog-post {
-        width: 100%;
-    }
 }
 
 /* Blog index: feed on the left, filters in a slim sidebar */

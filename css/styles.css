@@ -144,25 +144,6 @@ p {
     background-color: #1e1e1e; /* Matches dark theme */
 }
 
-.music-links {
-    list-style: none;
-    padding: 0;
-    margin-top: 15px;
-    display: flex;
-    gap: 20px;
-}
-
-.music-links li a {
-    color: #89CFF0; /* Light blue for link */
-    text-decoration: underline;
-    text-underline-offset: 2px;
-    font-weight: bold;
-}
-
-.music-links li a:hover {
-    color: #FF7F00; /* Orange on hover */
-}
-
 /* Homepage Latest Blog Posts list */
 .latest-posts ul {
     padding-left: 20px; /* keep the bullets off the panel border */
@@ -290,8 +271,6 @@ main > .now-listening {
     background-color: rgba(255, 255, 255, 0.3); /* Brighten background on hover */
 }
 
-
-
 .link-content h2 {
     margin: 0;
     font-size: 1.2em;
@@ -399,13 +378,6 @@ header {
     text-align: center;
 }
 
-.back-to-gallery {
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
-    font-size: 18px;
-}
-
 .back-button {
     color: #89CFF0;
     text-decoration: none;
@@ -416,29 +388,8 @@ h1 {
     font-size: 2em;
 }
 
-.pretty-photos-gallery {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    margin: 20px;
-}
-
-.current-photo-container {
-    width: 80%;
-    max-width: 900px;
-    margin-bottom: 20px;
-}
-
 #current-photo {
     width: 100%;
-}
-
-.photo-thumbnails {
-    display: flex;
-    justify-content: center;
-    gap: 15px;
-    flex-wrap: wrap;
-    margin-top: 20px;
 }
 
 .thumbnail {
@@ -448,47 +399,12 @@ h1 {
     cursor: pointer;
 }
 
-
-.gallery-container {
-    margin: 20px;
-}
-.gallery-header {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    margin-bottom: 20px;
-}
 .back-button {
     text-decoration: none;
     font-size: 1rem;
     margin-bottom: 10px;
 }
-.gallery-title {
-    font-size: 1.5rem;
-    margin: 0;
-}
-.gallery-update {
-    font-size: 0.875rem;
-    color: gray;
-}
-.gallery-main {
-    text-align: center;
-}
-.gallery-main-photo {
-    max-width: 100%;
-    border: 2px solid #ccc;
-    border-radius: 5px;
-}
-#gallery-caption {
-    font-size: 1rem;
-    margin-top: 10px;
-}
-.gallery-thumbnails {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    justify-content: center;
-}
+
 .thumbnail {
     width: 80px;
     height: auto;
@@ -521,7 +437,6 @@ h1 {
     display: block;   /* Removes any space below the image */
     margin: 0 auto;   /* Centers the image horizontally */
 }
-
 
 .navigation-buttons {
     display: flex;
@@ -629,32 +544,6 @@ h1 {
     color: #FF7F00;
 }
 
-/* Stylization for categories of blog posts */
-
-.best {
-    background-color: #ffcc00; /* Yellow for Best */
-}
-
-.gaming {
-    background-color: #00ccff; /* Blue for Gaming */
-}
-
-.movies {
-    background-color: #ff6699; /* Pink for Movies */
-}
-
-.life {
-    background-color: #66cc66; /* Green for Life */
-}
-
-.album-recommendations {
-    background-color: #ff9966; /* Orange for Album Recommendations */
-}
-
-.philosophy {
-    background-color: #9966ff; /* Purple for Philosophy */
-}
-
 /* Header Styles */
 header {
     background-color: #1c1c1c; /* Dark header */
@@ -681,7 +570,6 @@ main {
 .blog-controls input {
     cursor: pointer;
 }
-
 
 /* Blog post page: the article panel fills the frame, the text column
    inside it (.post-content, below) is kept to a readable width */
@@ -726,37 +614,11 @@ main {
     color: #FF7F00;
 }
 
-.blog-title {
-    font-size: 1.2rem;
-    font-weight: bold;
-    color: #333;
-    text-decoration: none;
-}
-
-.blog-title:hover {
-    text-decoration: underline;
-}
-
-.post-details {
-    font-size: 0.9rem;
-    color: #666;
-    margin-top: 5px;
-    display: flex;
-    gap: 10px;
-}
-
 .post-excerpt {
     margin: 10px 0;
     color: #aaa;
     font-size: 1rem;
 }
-
-.post-details .category {
-    text-transform: capitalize;
-    font-weight: bold;
-    color: #007acc;
-}
-
 
 /* Footer */
 footer {

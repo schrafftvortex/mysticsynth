@@ -95,11 +95,30 @@ footer {
     border-bottom: 1px solid #5a3d66;
 }
 
+/* Wordmark: "Mystic" in blue, "Synth" in orange. Pages that say
+   "Welcome to" show it small and quiet on its own line above the name. */
 .hero h1 {
     font-size: 2.25rem;
-    letter-spacing: 1px;
+    letter-spacing: 0.06em;
     color: #fff;
     margin: 0;
+}
+
+.wordmark-welcome {
+    display: block;
+    font-size: 0.95rem;
+    font-weight: normal;
+    letter-spacing: 0.12em;
+    color: #aaa;
+    margin-bottom: 2px;
+}
+
+.wordmark-mystic {
+    color: #89CFF0;
+}
+
+.wordmark-synth {
+    color: #FF7F00;
 }
 
 .hero p {

@@ -509,6 +509,14 @@ h1 {
     gap: 15px;
 }
 
+/* Small aside under a group of link boxes (e.g. the Radio note) */
+.music-links-note {
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.85rem;
+    color: #bbb;
+    margin: 0;
+}
+
 /* Grid Layout */
 .music-links-grid {
     display: grid;
